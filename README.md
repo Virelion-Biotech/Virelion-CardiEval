@@ -144,3 +144,21 @@ cardieval assess-regeneration \
 ```
 
 The initial source-linked example is Boikova et al. (2026), DOI: 10.1038/s44161-026-00910-7. Its interpretation is intentionally mixed: cell-cycle/division and cardiomyocyte-number findings are separated from ventricular function, while maturation of daughter cardiomyocytes and formal electrophysiological safety remain not assessed. See [the assessment method](docs/REGENERATION_ASSESSMENT.md).
+
+
+## Commercialization milestone evidence from CardiAtlas
+
+CardiEval can separately ingest jurisdiction-specific product market-access
+milestones. It retains regulatory status, reimbursement, commercial availability
+and post-market evidence as independent fields and verifies all linked Atlas
+evidence and delivery-platform IDs.
+
+```bash
+cardieval ingest-atlas-commercialization \
+  --atlas-bundle ../Virelion-CardiAtlas/data/therapeutic_products/curated_evidence.v1.jsonl \
+  --output build/commercialization-report.v1.json
+```
+
+No composite commercialization score is calculated. A sponsor-reported
+submission plan is not authorization; a reimbursement benchmark for another
+therapy is not the product's reimbursement; trial enrolment is not efficacy.
