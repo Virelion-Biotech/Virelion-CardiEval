@@ -33,6 +33,7 @@ def _bundle(tmp_path):
         "id": "company-update",
         "source_type": "clinical",
         "source_identifier": "SEC 8-K",
+        "metadata": {"reporting_status": "company_reported"},
     }
     delivery = {
         "record_type": "delivery_platform",
@@ -51,6 +52,7 @@ def test_market_access_milestones_are_independent(tmp_path):
     assert row.regulatory_status == "submission_preparation"
     assert row.reimbursement_status == "not_assessed"
     assert row.commercial_status == "not_available"
+    assert row.source_status == "company_reported"
     assert row.post_market_evidence_status == "planned"
     report = build_commercialization_report(milestones)
     assert report["interpretation_policy"]["no_composite_market_access_score"]
