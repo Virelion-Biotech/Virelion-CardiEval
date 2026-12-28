@@ -11,6 +11,7 @@ from .comparison_report import ComparisonReport, build_comparison_report
 from .confidence import paired_difference_ci
 from .clinical_evidence import ClinicalEndpointResult, ClinicalTrialEvidence
 from .commercialization import CommercializationMilestone, load_atlas_commercialization, build_commercialization_report, write_commercialization_report
+from .clinical_programmes import TrialDevelopmentMilestone, load_atlas_trial_milestones, build_trial_milestone_report, write_trial_milestone_report
 from .regeneration_assessment import RegenerationAssessment, RegenerationDomainEvidence, load_regeneration_assessment, write_regeneration_report
 from .atlas_ingest import build_clinical_evidence_report, load_atlas_clinical_trials, write_clinical_evidence_report
 from .stats import binomial_accuracy_ci
@@ -37,7 +38,7 @@ __all__ = [
     "__version__",
     "ArtifactRecord", "BenchmarkArtifact", "BenchmarkManifest", "BenchmarkPackage", "BenchmarkScore",
     "BenchmarkTask", "BridgeCapabilities", "BridgeEnvelope", "CalibrationBin", "ComparisonDecision",
-    "ComparisonReport", "ClinicalEndpointResult", "ClinicalTrialEvidence", "CommercializationMilestone", "load_atlas_commercialization", "build_commercialization_report", "write_commercialization_report", "RegenerationAssessment", "RegenerationDomainEvidence", "load_regeneration_assessment", "write_regeneration_report", "EvaluationReport", "build_clinical_evidence_report", "load_atlas_clinical_trials", "write_clinical_evidence_report", "EvaluationRunManifest", "Leaderboard", "LeaderboardDelta",
+    "ComparisonReport", "ClinicalEndpointResult", "ClinicalTrialEvidence", "CommercializationMilestone", "load_atlas_commercialization", "build_commercialization_report", "write_commercialization_report", "TrialDevelopmentMilestone", "load_atlas_trial_milestones", "build_trial_milestone_report", "write_trial_milestone_report", "RegenerationAssessment", "RegenerationDomainEvidence", "load_regeneration_assessment", "write_regeneration_report", "EvaluationReport", "build_clinical_evidence_report", "load_atlas_clinical_trials", "write_clinical_evidence_report", "EvaluationRunManifest", "Leaderboard", "LeaderboardDelta",
     "LeaderboardEntry", "LeaderboardSnapshot", "MetricResult", "ModelComparison", "ModelScorecard",
     "PredictionRecord", "PredictionSubmission", "PublicationComparison", "QualityGate", "ReleaseGateReport",
     "ReleaseManifest", "Scorecard", "StressResult", "SubgroupResult", "SubmissionBundle", "TaskRegistry",
