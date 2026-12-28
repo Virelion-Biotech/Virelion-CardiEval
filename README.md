@@ -162,3 +162,16 @@ cardieval ingest-atlas-commercialization \
 No composite commercialization score is calculated. A sponsor-reported
 submission plan is not authorization; a reimbursement benchmark for another
 therapy is not the product's reimbursement; trial enrolment is not efficacy.
+
+The companion command `cardieval ingest-atlas-trial-milestones` imports explicit
+source-linked study-development milestones (for example, reported enrolment,
+site count and randomization) without requiring or inventing clinical outcomes:
+
+```bash
+cardieval ingest-atlas-trial-milestones \
+  --atlas-bundle ../Virelion-CardiAtlas/data/therapeutic_products/curated_evidence.v1.jsonl \
+  --output build/trial-milestones.v1.json
+```
+
+An endpoint watchlist is not an endpoint result. Clinical outcomes are only
+ingested through the separate structured clinical-trial evidence contract.
