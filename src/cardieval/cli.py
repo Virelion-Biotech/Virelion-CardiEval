@@ -191,6 +191,48 @@ def _ingest_atlas_clinical_evidence(argv: list[str]) -> int:
     return 0
 
 
+
+def _ingest_atlas_commercialization(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="cardieval ingest-atlas-commercialization")
+    parser.add_argument("--atlas-bundle", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args(argv)
+    try:
+        from .commercialization import write_commercialization_report
+        report = write_commercialization_report(args.atlas_bundle, args.output)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}))
+        return 1
+    print(json.dumps({
+        "ok": True,
+        "output": args.output,
+        "milestone_count": report["milestone_count"],
+        "products": sorted({row["product_id"] for row in report["milestones"]}),
+    }))
+    return 0
+
+
+
+def _ingest_atlas_trial_milestones(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="cardieval ingest-atlas-trial-milestones")
+    parser.add_argument("--atlas-bundle", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args(argv)
+    try:
+        from .clinical_programmes import write_trial_milestone_report
+        report = write_trial_milestone_report(args.atlas_bundle, args.output)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}))
+        return 1
+    print(json.dumps({
+        "ok": True,
+        "output": args.output,
+        "milestone_count": report["milestone_count"],
+        "programmes": sorted({row["program_id"] for row in report["milestones"]}),
+    }))
+    return 0
+
+
 def _assess_regeneration(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="cardieval assess-regeneration")
     parser.add_argument("--input", required=True)
@@ -218,6 +260,10 @@ def main() -> int:
         return _assess_regeneration(argv[1:])
     if argv and argv[0] == "ingest-atlas-clinical-evidence":
         return _ingest_atlas_clinical_evidence(argv[1:])
+    if argv and argv[0] == "ingest-atlas-commercialization":
+        return _ingest_atlas_commercialization(argv[1:])
+    if argv and argv[0] == "ingest-atlas-trial-milestones":
+        return _ingest_atlas_trial_milestones(argv[1:])
     if argv and argv[0] == "run":
         return _run(argv[1:])
     if argv and argv[0] == "bridge-validate":
