@@ -48,6 +48,7 @@ class CommercializationMilestone:
     authority: str | None
     as_of_date: str | None
     evidence_ids: tuple[str, ...]
+    source_status: Literal["company_reported", "regulatory_document", "registry_reported", "peer_reviewed", "mixed", "unclassified"] = "unclassified"
     scope_note: str = ""
 
     def __post_init__(self) -> None:
@@ -59,6 +60,8 @@ class CommercializationMilestone:
                 raise ValueError(f"unsupported {field_name}: {getattr(self, field_name)!r}")
         if len(set(self.evidence_ids)) != len(self.evidence_ids):
             raise ValueError("commercialization evidence_ids must be unique")
+        if self.source_status not in {"company_reported", "regulatory_document", "registry_reported", "peer_reviewed", "mixed", "unclassified"}:
+            raise ValueError(f"unsupported source_status: {self.source_status!r}")
 
     def to_dict(self) -> dict:
         result = asdict(self)
@@ -113,6 +116,16 @@ def load_atlas_commercialization(path: str | Path) -> list[CommercializationMile
             ]
             if missing:
                 raise ValueError(f"{product_id}: market access evidence records missing or invalid: {missing}")
+            tier_values = {
+                (records[evidence_id].get("metadata") or {}).get("reporting_status", "unclassified")
+                for evidence_id in linked
+            }
+            recognized = {"company_reported", "regulatory_document", "registry_reported", "peer_reviewed"}
+            tier_values = {value if value in recognized else "unclassified" for value in tier_values}
+            source_status = (
+                next(iter(tier_values)) if len(tier_values) == 1
+                else ("mixed" if tier_values else "unclassified")
+            )
             milestones.append(CommercializationMilestone(
                 product_id=product_id,
                 product_name=str(product.get("name", "")),
@@ -124,6 +137,7 @@ def load_atlas_commercialization(path: str | Path) -> list[CommercializationMile
                 authority=item.get("authority"),
                 as_of_date=item.get("as_of_date"),
                 evidence_ids=tuple(linked),
+                source_status=source_status,
                 scope_note=str(item.get("scope_note", "")),
             ))
     return milestones
