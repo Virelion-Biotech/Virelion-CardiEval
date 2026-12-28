@@ -28,6 +28,16 @@ class TrialDevelopmentMilestone:
         for name in ("product_id", "program_id", "study_name", "source_evidence_id"):
             if not getattr(self, name).strip():
                 raise ValueError(f"{name} is required")
+        if self.milestone_type not in {"study_enrolment", "site_activation", "patient_randomization", "study_completion", "other"}:
+            raise ValueError(f"unsupported milestone_type: {self.milestone_type!r}")
+        if self.status not in {"planned", "enrolling", "reported", "completed", "unknown"}:
+            raise ValueError(f"unsupported milestone status: {self.status!r}")
+        if self.outcome_results_status not in {"not_reported", "reported", "unknown"}:
+            raise ValueError(f"unsupported outcome_results_status: {self.outcome_results_status!r}")
+        if self.source_status not in {"company_reported", "registry_reported", "peer_reviewed", "other"}:
+            raise ValueError(f"unsupported source_status: {self.source_status!r}")
+        if self.patient_randomization_reported is not None and type(self.patient_randomization_reported) is not bool:
+            raise ValueError("patient_randomization_reported must be boolean when supplied")
         if self.sites_count_reported is not None and self.sites_count_reported < 1:
             raise ValueError("sites_count_reported must be positive when reported")
         if any(not item.strip() for item in self.endpoint_watchlist):
